@@ -1,0 +1,36 @@
+# STATO.md — Avanzamento del progetto
+
+**Ultimo aggiornamento:** 2026-12-29
+
+## Step completati
+- **Step 0:** Intervista iniziale, definizione requisiti e approvazione del piano di lavoro.
+- **Step 1:** Creazione di `AGENTS.md`, `docs/PROGETTO.md` e `docs/STATO.md`.
+
+## Step corrente
+- In attesa di approvazione dello **Step 1** prima di passare allo **Step 2**.
+
+## Prossimi step
+- **Step 2:** Ricerca skill utili e documentazione ufficiale aggiornata (installare solo con ok utente).
+- **Step 3:** Generazione mockup Desktop e Mobile + approvazione.
+- **Step 4:** Scaffold Vite + React + Tailwind CSS + tema scuro VS Code + `vercel.json`.
+- **Step 5:** File dati (`src/data/`) + generatore vista codice.
+- **Step 6:** Shell VS Code (Activity bar, Sidebar/drawer mobile, Tab, Breadcrumb, Status bar, routing e tastiera).
+- **Step 7:** Viste `README.md`, `chi-sono.md`, `skills.json`, `percorso.js`.
+- **Step 8:** Viste progetti (`projects/*`) e `cv.pdf`.
+- **Step 9:** `contatti.html` con form Web3Forms.
+- **Step 10:** Accessibilità, verifica finale e preparazione deploy Vercel.
+
+---
+
+## Contenuti reali da raccogliere dall'utente (prima dello Step 5)
+> Finché non vengono forniti, nei file compariranno solo segnaposto `[DA COMPILARE]`.
+
+- [ ] **Profilo (`README.md` / `chi-sono.md`):** presentazione breve, bio completa *"From optics to code"*, disponibilità/città.
+- [ ] **Percorso (`percorso.js`):** tappe formative e lavorative (ottica/optometria → sviluppo web, date/periodi, descrizione breve).
+- [ ] **Skills (`skills.json`):** eventuale conferma/organizzazione delle tecnologie già elencate.
+- [ ] **Progetto 1 — Boolcomics (`projects/boolcomics.js`):** descrizione, tuo ruolo, tecnologie, screenshot, link Demo e GitHub.
+- [ ] **Progetto 2 — Filo (`projects/filo.py`):** descrizione, tuo ruolo, tecnologie, screenshot, link Demo e GitHub.
+- [ ] **Progetto 3 — Il mio taTU (`projects/il-mio-tatu.php`):** descrizione, tuo ruolo, tecnologie, screenshot, link Demo e GitHub.
+- [ ] **Progetto 4 — Portfolio (`projects/portfolio.jsx`):** link GitHub (e demo post-deploy).
+- [ ] **CV (`cv.pdf`):** file PDF reale da inserire in `public/`.
+- [ ] **Contatti e Social:** link GitHub, LinkedIn, email pubblica di riferimento e Access Key pubblica Web3Forms.
