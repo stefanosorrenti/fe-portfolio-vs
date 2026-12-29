@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vscode-bg: #1e1e1e;
+  --color-vscode-sidebar: #252526;
+  --color-vscode-activity: #333333;
+  --color-vscode-border: #2d2d2d;
+  --color-vscode-hover: #2a2d2e;
+  --color-vscode-active: #37373d;
+  --color-vscode-accent: #007acc;
+  --color-vscode-text: #d4d4d4;
+  --color-vscode-muted: #969696;
+  --color-vscode-keyword: #569cd6;
+  --color-vscode-type: #4ec9b0;
+  --color-vscode-string: #ce9178;
+  --color-vscode-number: #b5cea8;
+  --color-vscode-comment: #6a9955;
+
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-vscode-bg);
+    color: var(--color-vscode-text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+}

@@ -66,3 +66,9 @@ Ogni scheda progetto mostra: cosa fa il progetto, il ruolo di Stefano, le tecnol
 ## Pubblicazione
 - **Piattaforma:** Vercel (deploy automatico da GitHub).
 - **Routing SPA:** configurazione `vercel.json` per riscrivere le rotte verso `index.html`, evitando errori 404 al refresh diretto di URL come `/chi-sono` o `/projects/boolcomics`.
+
+## Note tecniche da documentazione ufficiale (verificate nello Step 2)
+- **Vite + React (`vite.dev`):** scaffold con `npm create vite@latest . -- --template react` (JavaScript/JSX per semplicità).
+- **Tailwind CSS v4 (`tailwindcss.com`):** plugin ufficiale `@tailwindcss/vite` in `vite.config.js` e singolo `@import "tailwindcss";` in `src/index.css` (senza `tailwind.config.js` né `postcss.config.js` legacy; colori tema VS Code definibili in `@theme`).
+- **Web3Forms (`web3forms.com`):** `POST https://api.web3forms.com/submit` via `fetch` con `FormData`, `access_key` da `import.meta.env.VITE_WEB3FORMS_ACCESS_KEY`, e campo honeypot ufficiale `<input type="checkbox" name="botcheck" ... />` nascosto.
+- **Vercel (`vercel.com`):** `vercel.json` in root con `rewrites: [{ "source": "/(.*)", "destination": "/index.html" }]` (i file fisici come `cv.pdf` e gli asset statici hanno precedenza automatica).
