@@ -1,6 +1,6 @@
 # STATO.md — Avanzamento del progetto
 
-**Ultimo aggiornamento:** 2026-12-29
+**Ultimo aggiornamento:** 2026-12-30
 
 ## Step completati
 - **Step 0:** Intervista iniziale, definizione requisiti e approvazione del piano di lavoro.
@@ -10,12 +10,12 @@
 - **Step 4:** Scaffold Vite + React + Tailwind CSS v4, tema scuro VS Code, `vercel.json`, `.env.example` e verifica build.
 - **Step 5:** Creazione modello dati in `src/data/` (con segnaposto `[DA COMPILARE]`) e generatore vista codice `src/utils/formatAsCode.js`.
 - **Step 6:** Shell VS Code (Activity bar, Sidebar + drawer mobile, Tab bar, Breadcrumb, CodeView con numeri di riga, Status bar, routing via URL e navigazione da tastiera).
+- **Step 7:** Viste `README.md`, `chi-sono.md`, `skills.json` e `percorso.js`.
 
 ## Step corrente
-- **Step 7 in corso** — completati **7.1** (`ReadmeView.jsx`), **7.2** (`ChiSonoView.jsx`) e **7.3** (`SkillsView.jsx`), in attesa di approvazione prima di **7.4** (`PercorsoView.jsx`).
+- **Step 7 completato** (7.1–7.4) — in attesa di approvazione prima dello **Step 8** (`projects/*` e `cv.pdf`).
 
 ## Prossimi step
-- **Step 7:** Viste `README.md`, `chi-sono.md`, `skills.json`, `percorso.js`.
 - **Step 8:** Viste progetti (`projects/*`) e `cv.pdf`.
 - **Step 9:** `contatti.html` con form Web3Forms.
 - **Step 10:** Accessibilità, verifica finale e preparazione deploy Vercel.
