@@ -37,7 +37,7 @@ export default function ActivityBar({ sidebarOpen, onToggleSidebar }) {
           <a
             href={contacts.githubUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="Profilo GitHub"
             title="GitHub"
             className="w-10 h-10 flex items-center justify-center rounded text-vscode-muted hover:text-white focus-visible:outline-2 focus-visible:outline-vscode-accent"
@@ -59,7 +59,7 @@ export default function ActivityBar({ sidebarOpen, onToggleSidebar }) {
           <a
             href={contacts.linkedinUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="Profilo LinkedIn"
             title="LinkedIn"
             className="w-10 h-10 flex items-center justify-center rounded text-vscode-muted hover:text-white focus-visible:outline-2 focus-visible:outline-vscode-accent"

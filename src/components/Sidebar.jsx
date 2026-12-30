@@ -187,9 +187,9 @@ export default function Sidebar({
           <a
             href={contacts.githubUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="Profilo GitHub"
-            className="p-2 rounded text-vscode-muted hover:text-white"
+            className="p-2 rounded text-vscode-muted hover:text-white focus-visible:outline-2 focus-visible:outline-vscode-accent"
           >
             <Github className="w-5 h-5" aria-hidden="true" />
           </a>
@@ -198,7 +198,7 @@ export default function Sidebar({
             to="/contatti"
             onClick={onCloseMobile}
             aria-label="GitHub (apri contatti)"
-            className="p-2 rounded text-vscode-muted hover:text-white"
+            className="p-2 rounded text-vscode-muted hover:text-white focus-visible:outline-2 focus-visible:outline-vscode-accent"
           >
             <Github className="w-5 h-5" aria-hidden="true" />
           </Link>
@@ -208,9 +208,9 @@ export default function Sidebar({
           <a
             href={contacts.linkedinUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="Profilo LinkedIn"
-            className="p-2 rounded text-vscode-muted hover:text-white"
+            className="p-2 rounded text-vscode-muted hover:text-white focus-visible:outline-2 focus-visible:outline-vscode-accent"
           >
             <Linkedin className="w-5 h-5" aria-hidden="true" />
           </a>
@@ -219,7 +219,7 @@ export default function Sidebar({
             to="/contatti"
             onClick={onCloseMobile}
             aria-label="LinkedIn (apri contatti)"
-            className="p-2 rounded text-vscode-muted hover:text-white"
+            className="p-2 rounded text-vscode-muted hover:text-white focus-visible:outline-2 focus-visible:outline-vscode-accent"
           >
             <Linkedin className="w-5 h-5" aria-hidden="true" />
           </Link>
@@ -229,7 +229,7 @@ export default function Sidebar({
           to="/contatti"
           onClick={onCloseMobile}
           aria-label="Apri contatti.html"
-          className="p-2 rounded text-vscode-muted hover:text-white"
+          className="p-2 rounded text-vscode-muted hover:text-white focus-visible:outline-2 focus-visible:outline-vscode-accent"
         >
           <Mail className="w-5 h-5" aria-hidden="true" />
         </Link>

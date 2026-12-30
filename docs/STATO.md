@@ -13,12 +13,15 @@
 - **Step 7:** Viste `README.md`, `chi-sono.md`, `skills.json` e `percorso.js`.
 - **Step 8:** Viste progetti (`projects/*`) e `cv.pdf`.
 - **Step 9:** `contatti.html` con form Web3Forms.
+- **Step 10:** Accessibilità (skip link, titolo scheda dinamico, focus visibile), verifica finale e preparazione deploy Vercel.
 
 ## Step corrente
-- **Step 9 completato** (`ContattiView.jsx` e rotta `/contatti`) — in attesa di approvazione prima dello **Step 10** (accessibilità, verifica finale e preparazione deploy Vercel).
+- **v1 completata (Step 0–10)** — pronta per l'inserimento dei contenuti reali in `src/data/`, del file `public/cv.pdf` e per il deploy su Vercel.
 
 ## Prossimi step
-- **Step 10:** Accessibilità, verifica finale e preparazione deploy Vercel.
+- Compilare i contenuti reali (vedi checklist sotto) e aggiungere `public/cv.pdf`.
+- Configurare `VITE_WEB3FORMS_ACCESS_KEY` su Vercel e pubblicare.
+- (v2 opzionale) Ricerca rapida (`Ctrl+P`).
 
 ---
 

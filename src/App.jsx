@@ -46,6 +46,15 @@ export default function App() {
     );
   }, [activeFile.id]);
 
+  // Aggiorna il titolo della scheda del browser in base al file attualmente aperto
+  useEffect(() => {
+    if (allTabsClosed || activeFile.id === 'readme') {
+      document.title = 'Stefano Sorrenti — From optics to code';
+    } else {
+      document.title = `${activeFile.name} — Stefano Sorrenti`;
+    }
+  }, [activeFile.id, activeFile.name, allTabsClosed]);
+
   // Apre o porta in primo piano un file, gestendo anche il caso in cui tutti i tab erano chiusi
   function handleSelectFile(file) {
     setAllTabsClosed(false);
@@ -84,6 +93,14 @@ export default function App() {
 
   return (
     <div className="h-dvh flex flex-col bg-vscode-bg text-vscode-text overflow-hidden">
+      {/* Skip link per utenti da tastiera: visibile solo quando riceve il focus con Tab */}
+      <a
+        href="#editor-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded focus:bg-vscode-accent focus:text-white focus:text-sm focus:font-medium"
+      >
+        Salta al contenuto principale
+      </a>
+
       {/* Corpo centrale: Activity Bar + Sidebar/Drawer + Area Editor */}
       <div className="flex-1 flex min-h-0 overflow-hidden">
         <ActivityBar
@@ -115,7 +132,11 @@ export default function App() {
 
           {!allTabsClosed && <Breadcrumb activeFile={activeFile} />}
 
-          <main className="flex-1 overflow-y-auto bg-vscode-bg">
+          <main
+            id="editor-content"
+            tabIndex={-1}
+            className="flex-1 overflow-y-auto bg-vscode-bg focus:outline-none"
+          >
             {allTabsClosed ? (
               <div className="h-full flex flex-col items-center justify-center p-6 text-center">
                 <FileText className="w-10 h-10 text-vscode-muted mb-3" aria-hidden="true" />
