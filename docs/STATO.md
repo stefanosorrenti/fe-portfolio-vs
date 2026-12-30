@@ -13,7 +13,7 @@
 - **Step 7:** Viste `README.md`, `chi-sono.md`, `skills.json` e `percorso.js`.
 
 ## Step corrente
-- **Step 7 completato** (7.1–7.4) — in attesa di approvazione prima dello **Step 8** (`projects/*` e `cv.pdf`).
+- **Step 8 in corso** — completato **8.1** (`ProjectView.jsx` e rotta `/projects/:slug`), in attesa di approvazione prima di **8.2** (`CvView.jsx` e rotta `/cv`).
 
 ## Prossimi step
 - **Step 8:** Viste progetti (`projects/*`) e `cv.pdf`.

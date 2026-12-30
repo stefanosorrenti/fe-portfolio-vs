@@ -13,6 +13,7 @@ import ReadmeView from './views/ReadmeView.jsx';
 import ChiSonoView from './views/ChiSonoView.jsx';
 import SkillsView from './views/SkillsView.jsx';
 import PercorsoView from './views/PercorsoView.jsx';
+import ProjectView from './views/ProjectView.jsx';
 
 /**
  * Shell principale del portfolio in stile Visual Studio Code (tema scuro classico).
@@ -162,6 +163,7 @@ export default function App() {
                 <Route path="/chi-sono" element={<ChiSonoView />} />
                 <Route path="/skills" element={<SkillsView />} />
                 <Route path="/percorso" element={<PercorsoView />} />
+                <Route path="/projects/:slug" element={<ProjectView />} />
                 <Route path="*" element={placeholderView} />
               </Routes>
             )}
