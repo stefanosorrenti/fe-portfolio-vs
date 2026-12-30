@@ -33,7 +33,10 @@ function buildSidebarItems() {
     }
   }
 
+
   return items;
+
+  /* Il console log di items sara uguale a: [{ type: 'folder', name: 'projects', files: [...] }, { type: 'file', file: {...} }] */
 }
 
 const SIDEBAR_ITEMS = buildSidebarItems();
@@ -156,14 +159,14 @@ export default function Sidebar({
             );
           }
 
-          const { file } = item;
-          const isActive = hasActiveTab && file.id === activeFileId;
+          // Se non ci sono tab aprte e il file selezionato è quello attivo, lo evidenziamo con aria-current="page" e uno sfondo diverso
+          const isActive = hasActiveTab && item.file.id === activeFileId;
 
           return (
             <button
-              key={file.id}
+              key={item.file.id}
               type="button"
-              onClick={() => handleFileClick(file)}
+              onClick={() => handleFileClick(item.file)}
               aria-current={isActive ? 'page' : undefined}
               className={`w-full pl-6 pr-3 py-1.5 text-sm flex items-center gap-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-vscode-accent ${
                 isActive
@@ -171,8 +174,8 @@ export default function Sidebar({
                   : 'text-vscode-text hover:bg-vscode-hover'
               }`}
             >
-              <FileIcon extension={file.extension} />
-              <span className="truncate">{file.name}</span>
+              <FileIcon extension={item.file.extension} />
+              <span className="truncate">{item.file.name}</span>
             </button>
           );
         })}
