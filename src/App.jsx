@@ -14,6 +14,7 @@ import ChiSonoView from './views/ChiSonoView.jsx';
 import SkillsView from './views/SkillsView.jsx';
 import PercorsoView from './views/PercorsoView.jsx';
 import ProjectView from './views/ProjectView.jsx';
+import CvView from './views/CvView.jsx';
 
 /**
  * Shell principale del portfolio in stile Visual Studio Code (tema scuro classico).
@@ -80,7 +81,7 @@ export default function App() {
     setViewMode((prev) => (prev === 'preview' ? 'code' : 'preview'));
   }
 
-  // Segnaposto provvisorio per le rotte non ancora implementate negli Step 8–9
+  // Segnaposto provvisorio per la rotta non ancora implementata nello Step 9
   const placeholderView = (
     <section className="max-w-3xl mx-auto p-6 sm:p-10">
       <div className="bg-vscode-sidebar border border-vscode-border rounded-md p-6">
@@ -89,7 +90,7 @@ export default function App() {
         </p>
         <h1 className="text-2xl font-bold text-white">{activeFile.name}</h1>
         <p className="text-sm text-vscode-muted mt-3 leading-relaxed">
-          Shell VS Code pronta. L&apos;anteprima completa di questo file verrà implementata nei prossimi step (8–9).
+          Shell VS Code pronta. L&apos;anteprima completa di questo file verrà implementata nel prossimo step (9).
         </p>
 
         {activeFile.hasCodeView && (
@@ -164,6 +165,7 @@ export default function App() {
                 <Route path="/skills" element={<SkillsView />} />
                 <Route path="/percorso" element={<PercorsoView />} />
                 <Route path="/projects/:slug" element={<ProjectView />} />
+                <Route path="/cv" element={<CvView />} />
                 <Route path="*" element={placeholderView} />
               </Routes>
             )}

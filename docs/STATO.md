@@ -11,12 +11,12 @@
 - **Step 5:** Creazione modello dati in `src/data/` (con segnaposto `[DA COMPILARE]`) e generatore vista codice `src/utils/formatAsCode.js`.
 - **Step 6:** Shell VS Code (Activity bar, Sidebar + drawer mobile, Tab bar, Breadcrumb, CodeView con numeri di riga, Status bar, routing via URL e navigazione da tastiera).
 - **Step 7:** Viste `README.md`, `chi-sono.md`, `skills.json` e `percorso.js`.
+- **Step 8:** Viste progetti (`projects/*`) e `cv.pdf`.
 
 ## Step corrente
-- **Step 8 in corso** — completato **8.1** (`ProjectView.jsx` e rotta `/projects/:slug`), in attesa di approvazione prima di **8.2** (`CvView.jsx` e rotta `/cv`).
+- **Step 8 completato** (8.1 `ProjectView.jsx`, 8.2 `CvView.jsx`) — in attesa di approvazione prima dello **Step 9** (`contatti.html` con form Web3Forms).
 
 ## Prossimi step
-- **Step 8:** Viste progetti (`projects/*`) e `cv.pdf`.
 - **Step 9:** `contatti.html` con form Web3Forms.
 - **Step 10:** Accessibilità, verifica finale e preparazione deploy Vercel.
 
