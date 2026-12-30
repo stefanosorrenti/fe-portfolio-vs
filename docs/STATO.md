@@ -12,12 +12,12 @@
 - **Step 6:** Shell VS Code (Activity bar, Sidebar + drawer mobile, Tab bar, Breadcrumb, CodeView con numeri di riga, Status bar, routing via URL e navigazione da tastiera).
 - **Step 7:** Viste `README.md`, `chi-sono.md`, `skills.json` e `percorso.js`.
 - **Step 8:** Viste progetti (`projects/*`) e `cv.pdf`.
+- **Step 9:** `contatti.html` con form Web3Forms.
 
 ## Step corrente
-- **Step 8 completato** (8.1 `ProjectView.jsx`, 8.2 `CvView.jsx`) — in attesa di approvazione prima dello **Step 9** (`contatti.html` con form Web3Forms).
+- **Step 9 completato** (`ContattiView.jsx` e rotta `/contatti`) — in attesa di approvazione prima dello **Step 10** (accessibilità, verifica finale e preparazione deploy Vercel).
 
 ## Prossimi step
-- **Step 9:** `contatti.html` con form Web3Forms.
 - **Step 10:** Accessibilità, verifica finale e preparazione deploy Vercel.
 
 ---

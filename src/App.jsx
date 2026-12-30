@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import { Code2, FileText } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { DEFAULT_FILE_ID, getFileById } from './data/files.js';
 import { useRoute } from './hooks/useRoute.js';
 import ActivityBar from './components/ActivityBar.jsx';
@@ -15,6 +15,7 @@ import SkillsView from './views/SkillsView.jsx';
 import PercorsoView from './views/PercorsoView.jsx';
 import ProjectView from './views/ProjectView.jsx';
 import CvView from './views/CvView.jsx';
+import ContattiView from './views/ContattiView.jsx';
 
 /**
  * Shell principale del portfolio in stile Visual Studio Code (tema scuro classico).
@@ -81,32 +82,6 @@ export default function App() {
     setViewMode((prev) => (prev === 'preview' ? 'code' : 'preview'));
   }
 
-  // Segnaposto provvisorio per la rotta non ancora implementata nello Step 9
-  const placeholderView = (
-    <section className="max-w-3xl mx-auto p-6 sm:p-10">
-      <div className="bg-vscode-sidebar border border-vscode-border rounded-md p-6">
-        <p className="text-xs font-mono text-vscode-type mb-2">
-          {activeFile.path}
-        </p>
-        <h1 className="text-2xl font-bold text-white">{activeFile.name}</h1>
-        <p className="text-sm text-vscode-muted mt-3 leading-relaxed">
-          Shell VS Code pronta. L&apos;anteprima completa di questo file verrà implementata nel prossimo step (9).
-        </p>
-
-        {activeFile.hasCodeView && (
-          <button
-            type="button"
-            onClick={handleToggleViewMode}
-            className="mt-5 inline-flex items-center gap-2 px-3.5 py-2 rounded bg-vscode-accent text-white text-xs sm:text-sm font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-vscode-accent"
-          >
-            <Code2 className="w-4 h-4" aria-hidden="true" />
-            <span>Vedi Vista Codice</span>
-          </button>
-        )}
-      </div>
-    </section>
-  );
-
   return (
     <div className="h-dvh flex flex-col bg-vscode-bg text-vscode-text overflow-hidden">
       {/* Corpo centrale: Activity Bar + Sidebar/Drawer + Area Editor */}
@@ -166,7 +141,8 @@ export default function App() {
                 <Route path="/percorso" element={<PercorsoView />} />
                 <Route path="/projects/:slug" element={<ProjectView />} />
                 <Route path="/cv" element={<CvView />} />
-                <Route path="*" element={placeholderView} />
+                <Route path="/contatti" element={<ContattiView />} />
+                <Route path="*" element={<ReadmeView />} />
               </Routes>
             )}
           </main>
