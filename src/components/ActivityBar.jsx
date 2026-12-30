@@ -1,16 +1,13 @@
+import { Link } from 'react-router-dom';
 import { Files, Github, Linkedin, Mail } from 'lucide-react';
 import { contacts } from '../data/contacts.js';
 
 /**
  * Activity Bar verticale sul bordo sinistro (visibile solo su desktop/tablet da md: in su).
  * In alto ospita il toggle per mostrare/nascondere la Sidebar Explorer;
- * in basso offre i collegamenti rapidi a GitHub, LinkedIn e al form Contatti.
+ * in basso offre i collegamenti rapidi a GitHub, LinkedIn e al form Contatti (/contatti).
  */
-export default function ActivityBar({
-  sidebarOpen,
-  onToggleSidebar,
-  onOpenContacts,
-}) {
+export default function ActivityBar({ sidebarOpen, onToggleSidebar }) {
   return (
     <aside
       aria-label="Barra azioni laterale"
@@ -34,7 +31,7 @@ export default function ActivityBar({
         </button>
       </div>
 
-      {/* Collegamenti rapidi in basso: se l'URL social manca ancora, apre contatti.html invece di un link rotto */}
+      {/* Collegamenti rapidi in basso: se l'URL social manca ancora, porta a /contatti */}
       <div className="flex flex-col items-center pb-2 gap-1">
         {contacts.githubUrl ? (
           <a
@@ -48,15 +45,14 @@ export default function ActivityBar({
             <Github className="w-5 h-5" aria-hidden="true" />
           </a>
         ) : (
-          <button
-            type="button"
-            onClick={onOpenContacts}
+          <Link
+            to="/contatti"
             aria-label="GitHub (apri contatti)"
             title="GitHub (vedi contatti)"
             className="w-10 h-10 flex items-center justify-center rounded text-vscode-muted hover:text-white focus-visible:outline-2 focus-visible:outline-vscode-accent"
           >
             <Github className="w-5 h-5" aria-hidden="true" />
-          </button>
+          </Link>
         )}
 
         {contacts.linkedinUrl ? (
@@ -71,26 +67,24 @@ export default function ActivityBar({
             <Linkedin className="w-5 h-5" aria-hidden="true" />
           </a>
         ) : (
-          <button
-            type="button"
-            onClick={onOpenContacts}
+          <Link
+            to="/contatti"
             aria-label="LinkedIn (apri contatti)"
             title="LinkedIn (vedi contatti)"
             className="w-10 h-10 flex items-center justify-center rounded text-vscode-muted hover:text-white focus-visible:outline-2 focus-visible:outline-vscode-accent"
           >
             <Linkedin className="w-5 h-5" aria-hidden="true" />
-          </button>
+          </Link>
         )}
 
-        <button
-          type="button"
-          onClick={onOpenContacts}
+        <Link
+          to="/contatti"
           aria-label="Apri contatti.html"
           title="Contatti"
           className="w-10 h-10 flex items-center justify-center rounded text-vscode-muted hover:text-white focus-visible:outline-2 focus-visible:outline-vscode-accent"
         >
           <Mail className="w-5 h-5" aria-hidden="true" />
-        </button>
+        </Link>
       </div>
     </aside>
   );

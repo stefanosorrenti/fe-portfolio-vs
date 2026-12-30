@@ -12,7 +12,7 @@
 - **Step 6:** Shell VS Code (Activity bar, Sidebar + drawer mobile, Tab bar, Breadcrumb, CodeView con numeri di riga, Status bar, routing via URL e navigazione da tastiera).
 
 ## Step corrente
-- In attesa di approvazione dello **Step 6** prima di passare allo **Step 7** (Viste `README.md`, `chi-sono.md`, `skills.json` e `percorso.js`).
+- **Step 7 in corso** — completato **7.1** (`ReadmeView.jsx`), in attesa di approvazione prima di **7.2** (`ChiSonoView.jsx`).
 
 ## Prossimi step
 - **Step 7:** Viste `README.md`, `chi-sono.md`, `skills.json`, `percorso.js`.

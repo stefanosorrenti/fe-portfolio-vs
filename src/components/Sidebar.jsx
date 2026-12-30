@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ChevronDown,
   ChevronRight,
@@ -53,7 +54,6 @@ export default function Sidebar({
   mobileOpen,
   onCloseMobile,
   onSelectFile,
-  onOpenContacts,
 }) {
   // La cartella projects/ parte aperta di default come da specifica
   const [projectsOpen, setProjectsOpen] = useState(true);
@@ -194,17 +194,14 @@ export default function Sidebar({
             <Github className="w-5 h-5" aria-hidden="true" />
           </a>
         ) : (
-          <button
-            type="button"
-            onClick={() => {
-              onOpenContacts();
-              onCloseMobile();
-            }}
+          <Link
+            to="/contatti"
+            onClick={onCloseMobile}
             aria-label="GitHub (apri contatti)"
             className="p-2 rounded text-vscode-muted hover:text-white"
           >
             <Github className="w-5 h-5" aria-hidden="true" />
-          </button>
+          </Link>
         )}
 
         {contacts.linkedinUrl ? (
@@ -218,30 +215,24 @@ export default function Sidebar({
             <Linkedin className="w-5 h-5" aria-hidden="true" />
           </a>
         ) : (
-          <button
-            type="button"
-            onClick={() => {
-              onOpenContacts();
-              onCloseMobile();
-            }}
+          <Link
+            to="/contatti"
+            onClick={onCloseMobile}
             aria-label="LinkedIn (apri contatti)"
             className="p-2 rounded text-vscode-muted hover:text-white"
           >
             <Linkedin className="w-5 h-5" aria-hidden="true" />
-          </button>
+          </Link>
         )}
 
-        <button
-          type="button"
-          onClick={() => {
-            onOpenContacts();
-            onCloseMobile();
-          }}
+        <Link
+          to="/contatti"
+          onClick={onCloseMobile}
           aria-label="Apri contatti.html"
           className="p-2 rounded text-vscode-muted hover:text-white"
         >
           <Mail className="w-5 h-5" aria-hidden="true" />
-        </button>
+        </Link>
       </div>
     </div>
   );

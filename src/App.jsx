@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import { Code2, FileText } from 'lucide-react';
 import { DEFAULT_FILE_ID, getFileById } from './data/files.js';
 import { useRoute } from './hooks/useRoute.js';
@@ -8,11 +9,12 @@ import TabBar from './components/TabBar.jsx';
 import Breadcrumb from './components/Breadcrumb.jsx';
 import CodeView from './components/CodeView.jsx';
 import StatusBar from './components/StatusBar.jsx';
+import ReadmeView from './views/ReadmeView.jsx';
 
 /**
  * Shell principale del portfolio in stile Visual Studio Code (tema scuro classico).
  * Coordina: URL corrente (useRoute), tab aperti, modalità Anteprima/Codice,
- * sidebar desktop e drawer mobile.
+ * sidebar desktop, drawer mobile e viste associate alle rotte (<Routes>).
  */
 export default function App() {
   const { activeFile, navigateToFile } = useRoute();
@@ -28,14 +30,17 @@ export default function App() {
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
-  // Sincronizza l'elenco dei tab quando l'URL cambia anche tramite Indietro/Avanti del browser
+  // Ogni volta che cambia il file attivo (tramite <Link>, Sidebar, TabBar o Indietro/Avanti),
+  // si assicura che il tab sia aperto, visibile e in modalità Anteprima
   useEffect(() => {
+    setAllTabsClosed(false);
+    setViewMode('preview');
     setOpenTabIds((prev) =>
       prev.includes(activeFile.id) ? prev : [...prev, activeFile.id]
     );
   }, [activeFile.id]);
 
-  // Apre o porta in primo piano un file, ripristinando la modalità Anteprima
+  // Apre o porta in primo piano un file, gestendo anche il caso in cui tutti i tab erano chiusi
   function handleSelectFile(file) {
     setAllTabsClosed(false);
     setViewMode('preview');
@@ -66,24 +71,36 @@ export default function App() {
     }
   }
 
-  function handleOpenContacts() {
-    const contactsFile = getFileById('contatti');
-    if (contactsFile) {
-      handleSelectFile(contactsFile);
-    }
-  }
-
-  function handleReopenReadme() {
-    const readme = getFileById(DEFAULT_FILE_ID);
-    if (readme) {
-      handleSelectFile(readme);
-    }
-  }
-
   function handleToggleViewMode() {
     if (!activeFile?.hasCodeView) return;
     setViewMode((prev) => (prev === 'preview' ? 'code' : 'preview'));
   }
+
+  // Segnaposto provvisorio per le rotte non ancora implementate negli Step 7.2–9
+  const placeholderView = (
+    <section className="max-w-3xl mx-auto p-6 sm:p-10">
+      <div className="bg-vscode-sidebar border border-vscode-border rounded-md p-6">
+        <p className="text-xs font-mono text-vscode-type mb-2">
+          {activeFile.path}
+        </p>
+        <h1 className="text-2xl font-bold text-white">{activeFile.name}</h1>
+        <p className="text-sm text-vscode-muted mt-3 leading-relaxed">
+          Shell VS Code pronta. L&apos;anteprima completa di questo file verrà implementata nei prossimi step (7.2–9).
+        </p>
+
+        {activeFile.hasCodeView && (
+          <button
+            type="button"
+            onClick={handleToggleViewMode}
+            className="mt-5 inline-flex items-center gap-2 px-3.5 py-2 rounded bg-vscode-accent text-white text-xs sm:text-sm font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-vscode-accent"
+          >
+            <Code2 className="w-4 h-4" aria-hidden="true" />
+            <span>Vedi Vista Codice</span>
+          </button>
+        )}
+      </div>
+    </section>
+  );
 
   return (
     <div className="h-dvh flex flex-col bg-vscode-bg text-vscode-text overflow-hidden">
@@ -92,7 +109,6 @@ export default function App() {
         <ActivityBar
           sidebarOpen={desktopSidebarOpen}
           onToggleSidebar={() => setDesktopSidebarOpen((prev) => !prev)}
-          onOpenContacts={handleOpenContacts}
         />
 
         <Sidebar
@@ -102,7 +118,6 @@ export default function App() {
           mobileOpen={mobileDrawerOpen}
           onCloseMobile={() => setMobileDrawerOpen(false)}
           onSelectFile={handleSelectFile}
-          onOpenContacts={handleOpenContacts}
         />
 
         <div className="flex-1 flex flex-col min-w-0">
@@ -129,7 +144,7 @@ export default function App() {
                 </p>
                 <button
                   type="button"
-                  onClick={handleReopenReadme}
+                  onClick={() => handleSelectFile(getFileById(DEFAULT_FILE_ID))}
                   className="px-4 py-2 rounded bg-vscode-accent text-white text-sm font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-vscode-accent"
                 >
                   Apri README.md
@@ -138,31 +153,11 @@ export default function App() {
             ) : viewMode === 'code' && activeFile.hasCodeView ? (
               <CodeView file={activeFile} />
             ) : (
-              /* Segnaposto anteprima per lo Step 6: le viste complete arrivano negli Step 7, 8 e 9 */
-              <section className="max-w-3xl mx-auto p-6 sm:p-10">
-                <div className="bg-vscode-sidebar border border-vscode-border rounded-md p-6">
-                  <p className="text-xs font-mono text-vscode-type mb-2">
-                    {activeFile.path}
-                  </p>
-                  <h1 className="text-2xl font-bold text-white">
-                    {activeFile.name}
-                  </h1>
-                  <p className="text-sm text-vscode-muted mt-3 leading-relaxed">
-                    Shell VS Code pronta. L&apos;anteprima completa di questo file verrà implementata nei prossimi step (7–9).
-                  </p>
-
-                  {activeFile.hasCodeView && (
-                    <button
-                      type="button"
-                      onClick={handleToggleViewMode}
-                      className="mt-5 inline-flex items-center gap-2 px-3.5 py-2 rounded bg-vscode-accent text-white text-xs sm:text-sm font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-vscode-accent"
-                    >
-                      <Code2 className="w-4 h-4" aria-hidden="true" />
-                      <span>Vedi Vista Codice</span>
-                    </button>
-                  )}
-                </div>
-              </section>
+              /* Le rotte reali collegano direttamente ogni URL al suo componente vista */
+              <Routes>
+                <Route path="/" element={<ReadmeView />} />
+                <Route path="*" element={placeholderView} />
+              </Routes>
             )}
           </main>
         </div>
