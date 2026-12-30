@@ -10,6 +10,7 @@ import Breadcrumb from './components/Breadcrumb.jsx';
 import CodeView from './components/CodeView.jsx';
 import StatusBar from './components/StatusBar.jsx';
 import ReadmeView from './views/ReadmeView.jsx';
+import ChiSonoView from './views/ChiSonoView.jsx';
 
 /**
  * Shell principale del portfolio in stile Visual Studio Code (tema scuro classico).
@@ -156,6 +157,7 @@ export default function App() {
               /* Le rotte reali collegano direttamente ogni URL al suo componente vista */
               <Routes>
                 <Route path="/" element={<ReadmeView />} />
+                <Route path="/chi-sono" element={<ChiSonoView />} />
                 <Route path="*" element={placeholderView} />
               </Routes>
             )}
