@@ -9,12 +9,12 @@
 - **Step 3:** Generazione mockup Desktop e Mobile salvati in `docs/mockups/`.
 - **Step 4:** Scaffold Vite + React + Tailwind CSS v4, tema scuro VS Code, `vercel.json`, `.env.example` e verifica build.
 - **Step 5:** Creazione modello dati in `src/data/` (con segnaposto `[DA COMPILARE]`) e generatore vista codice `src/utils/formatAsCode.js`.
+- **Step 6:** Shell VS Code (Activity bar, Sidebar + drawer mobile, Tab bar, Breadcrumb, CodeView con numeri di riga, Status bar, routing via URL e navigazione da tastiera).
 
 ## Step corrente
-- In attesa di approvazione dello **Step 5** prima di passare allo **Step 6** (Shell VS Code, Tab, Routing e Mobile Drawer).
+- In attesa di approvazione dello **Step 6** prima di passare allo **Step 7** (Viste `README.md`, `chi-sono.md`, `skills.json` e `percorso.js`).
 
 ## Prossimi step
-- **Step 6:** Shell VS Code (Activity bar, Sidebar/drawer mobile, Tab, Breadcrumb, Status bar, routing e tastiera).
 - **Step 7:** Viste `README.md`, `chi-sono.md`, `skills.json`, `percorso.js`.
 - **Step 8:** Viste progetti (`projects/*`) e `cv.pdf`.
 - **Step 9:** `contatti.html` con form Web3Forms.
