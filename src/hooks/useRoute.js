@@ -1,42 +1,31 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { getFileByPath } from '../data/files.js';
 
 /**
- * Hook personalizzato per gestire la navigazione tra i file tramite URL puliti
- * usando la History API nativa del browser (senza librerie esterne di routing).
+ * Hook personalizzato per collegare i file della sidebar agli URL del browser
+ * usando react-router-dom (useLocation e useNavigate).
  */
 export function useRoute() {
-  // All'avvio legge l'URL corrente del browser e trova il file corrispondente
-  const [activeFile, setActiveFile] = useState(() =>
-    getFileByPath(window.location.pathname)
-  );
+  // Legge automaticamente l'URL corrente e si aggiorna anche con Indietro/Avanti del browser
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  // Ascolta l'evento "popstate", che il browser attiva quando l'utente preme
-  // i pulsanti Indietro o Avanti nella barra di navigazione.
-  useEffect(() => {
-    function handlePopState() {
-      setActiveFile(getFileByPath(window.location.pathname));
-    }
-
-    window.addEventListener('popstate', handlePopState);
-    // Cleanup: rimuove l'ascoltatore quando il componente viene smontato
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  // Traduce il percorso dell'URL nel file corrispondente (fallback su README.md)
+  const activeFile = getFileByPath(location.pathname);
 
   // Aggiorna il titolo della scheda del browser ogni volta che cambia il file attivo
   useEffect(() => {
     document.title = `${activeFile.name} — Stefano Sorrenti`;
   }, [activeFile]);
 
-  // Apre un file aggiornando lo stato React e aggiungendo l'URL alla cronologia
-  // del browser (solo se siamo su un percorso diverso, evitando voci duplicate).
-  const navigateToFile = useCallback((file) => {
-    if (!file) return;
-    setActiveFile(file);
-    if (window.location.pathname !== file.path) {
-      window.history.pushState({}, '', file.path);
+  // Cambia l'URL del browser quando l'utente clicca un file nella sidebar o un tab,
+  // evitando navigazioni duplicate se siamo già su quel percorso
+  function navigateToFile(file) {
+    if (file && location.pathname !== file.path) {
+      navigate(file.path);
     }
-  }, []);
+  }
 
   return { activeFile, navigateToFile };
 }

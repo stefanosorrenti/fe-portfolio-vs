@@ -43,24 +43,25 @@ export default function App() {
     navigateToFile(file);
   }
 
-  // Chiude un tab; se era quello attivo, passa al tab adiacente o mostra lo stato vuoto
+  // Chiude un tab; se era quello attivo, passa all'ultimo tab rimasto o mostra lo stato vuoto
   function handleCloseTab(fileId) {
-    const closingIndex = openTabIds.indexOf(fileId);
+    // Crea un nuovo elenco di tab senza quello appena chiuso
     const remaining = openTabIds.filter((id) => id !== fileId);
     setOpenTabIds(remaining);
 
+    // Se non resta nessun tab aperto, mostra la schermata vuota
     if (remaining.length === 0) {
       setAllTabsClosed(true);
       setViewMode('preview');
       return;
     }
 
+    // Se hai chiuso il tab attivo, passa semplicemente all'ultimo tab rimasto
     if (activeFile.id === fileId) {
-      const nextIndex = Math.min(closingIndex, remaining.length - 1);
-      const nextFile = getFileById(remaining[nextIndex]);
-      if (nextFile) {
+      const lastTab = getFileById(remaining[remaining.length - 1]);
+      if (lastTab) {
         setViewMode('preview');
-        navigateToFile(nextFile);
+        navigateToFile(lastTab);
       }
     }
   }
