@@ -5,6 +5,7 @@
 
 ## Regole tecniche
 - **Semplicità prima di tutto:** codice chiaro, best practice, componenti piccoli e leggibili, poche dipendenze, nessuna astrazione prematura "per il futuro".
+- **Codice ben commentato:** commenta il codice in italiano in modo chiaro e utile, spiegando cosa fa il codice soprattutto nei passaggi più tecnici, così da renderlo facile da leggere e capire.
 - **Solo front-end:** React, Vite e Tailwind CSS dentro `fe-portfolio-vs/`. Nessun backend né database.
 - **Tema e identità visiva:** solo tema scuro classico ispirato a Visual Studio Code, senza selettore tema e senza loghi o marchi Microsoft.
 - **Unica fonte di verità:** ogni contenuto va scritto una sola volta in `src/data/` e riusato sia nell'anteprima visuale sia nella vista codice.

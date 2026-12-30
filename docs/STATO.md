@@ -8,12 +8,12 @@
 - **Step 2:** Ricerca skill nel Marketplace e verifica documentazione ufficiale aggiornata per Vite, React, Tailwind CSS v4, Web3Forms e Vercel.
 - **Step 3:** Generazione mockup Desktop e Mobile salvati in `docs/mockups/`.
 - **Step 4:** Scaffold Vite + React + Tailwind CSS v4, tema scuro VS Code, `vercel.json`, `.env.example` e verifica build.
+- **Step 5:** Creazione modello dati in `src/data/` (con segnaposto `[DA COMPILARE]`) e generatore vista codice `src/utils/formatAsCode.js`.
 
 ## Step corrente
-- In attesa di approvazione dello **Step 4** prima di passare allo **Step 5** (File dati in `src/data/` e generatore vista codice).
+- In attesa di approvazione dello **Step 5** prima di passare allo **Step 6** (Shell VS Code, Tab, Routing e Mobile Drawer).
 
 ## Prossimi step
-- **Step 5:** File dati (`src/data/`) + generatore vista codice.
 - **Step 6:** Shell VS Code (Activity bar, Sidebar/drawer mobile, Tab, Breadcrumb, Status bar, routing e tastiera).
 - **Step 7:** Viste `README.md`, `chi-sono.md`, `skills.json`, `percorso.js`.
 - **Step 8:** Viste progetti (`projects/*`) e `cv.pdf`.
